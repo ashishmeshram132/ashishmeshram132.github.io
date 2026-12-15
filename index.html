@@ -21,16 +21,43 @@
 #index summary span{text-align:center;font:500 clamp(25px,3vw,76px)/1.05 Manrope,Arial,sans-serif;letter-spacing:-.055em;text-transform:uppercase}
 #index summary strong{display:block;font:500 clamp(14px,1.1vw,24px)/1.3 Manrope,Arial,sans-serif;text-transform:none;letter-spacing:-.035em;margin-top:.7em}
 #index summary:after{font-size:clamp(24px,2vw,56px)}
-#index summary:before{content:'';position:absolute;inset:-1px 0;background:#937932;z-index:-1;transform:scaleY(0);transform-origin:bottom;transition:transform .48s var(--ease)}
+#index summary:before{content:'';position:absolute;inset:-1px 0;background:var(--accent);z-index:-1;transform:scaleY(0);transform-origin:bottom;transition:transform .48s var(--ease)}
 #index summary.from-top:before{transform-origin:top}
 #index .peek{position:absolute;left:79%;top:50%;translate:-50% -50%;width:min(12.9vw,260px);aspect-ratio:3/4;object-fit:cover;border-radius:4px;pointer-events:none;clip-path:inset(50% 0);transform:scale(1.2);transition:clip-path .5s var(--ease),transform .8s var(--ease)}
 #index .sub{padding:3vw 6vw 5vw;gap:4vw}
 #index .item span{font:500 clamp(24px,2.3vw,56px)/1.12 Manrope,Arial,sans-serif;letter-spacing:-.045em}
-#index .item:hover{color:#79612b}
+#index #characters{--accent:#71312b;--on-accent:#ffffff}
+#index #social{--accent:#ff9475;--on-accent:#281712}
+#index #digital{--accent:#d6ff31;--on-accent:#10120a}
+#index #motion{--accent:#214cc8;--on-accent:#ffffff}
+#index #ai{--accent:#bc291a;--on-accent:#ffffff}
+#index .item[href="kratos.html"]{--accent:#71312b;--on-accent:#ffffff}
+#index .item[href="arath.html"]{--accent:#561027;--on-accent:#ffebd7}
+#index .item[href="narangi.html"]{--accent:#fd7219;--on-accent:#00282a}
+#index .item[href="vayro.html"]{--accent:#ff9475;--on-accent:#281712}
+#index .item[href="techozila.html"]{--accent:#153677;--on-accent:#ffffff}
+#index .item[href="tick.html#brand"]{--accent:#20251a;--on-accent:#d6ff31}
+#index .item[href="tick.html#app"]{--accent:#d6ff31;--on-accent:#10120a}
+#index .item[href="tick.html#platform"]{--accent:#293617;--on-accent:#e7ff87}
+#index .item[href="tick.html#website"]{--accent:#b9ed4d;--on-accent:#18220b}
+#index .item[href="techozila.html#motion"]{--accent:#214cc8;--on-accent:#ffffff}
+#index .item[href="techozila.html#motion2"]{--accent:#91cbff;--on-accent:#081741}
+#index .item[href="#redline"]{--accent:#bc291a;--on-accent:#ffffff}
+#index .item[href="#study"]{--accent:#d4bff2;--on-accent:#2a163a}
+#index .item[href="#project-259961663"]{--accent:#111215;--on-accent:#d6ff31}
+#index .item{isolation:isolate;position:relative;transition:color .28s}
+#index .item:before{content:"";position:absolute;inset:-6px -10px;z-index:-1;border-radius:9px;background:var(--accent);opacity:0;transform:scale(.97);transition:opacity .24s,transform .4s var(--ease)}
+#index .item:is(:hover,:focus-visible,:active){color:var(--on-accent)}
+#index .item:is(:hover,:focus-visible,:active):before{opacity:1;transform:none}
+#index .item b{transition:translate .35s var(--ease)}
+#index .item:is(:hover,:focus-visible) b{translate:2px -2px}
+#index details[open] summary{color:var(--on-accent)}
+#index details[open] summary:before{transform:scaleY(1)}
+@media(hover:none){#index .item:before{opacity:1;transform:none}#index .item{color:var(--on-accent);margin-top:20px}}
 #index .item img{border-radius:5px}
-#index summary:focus-visible{outline:3px solid #644e14;outline-offset:-4px}
+#index summary:focus-visible{outline:3px solid currentColor;outline-offset:-4px}
 @media(hover:hover) and (min-width:800px){
-#index summary:is(:hover,:focus-visible){color:white;z-index:2}
+#index summary:is(:hover,:focus-visible){color:var(--on-accent);z-index:2}
 #index summary:is(:hover,:focus-visible):before{transform:scaleY(1)}
 #index summary:is(:hover,:focus-visible) .peek{clip-path:inset(0);transform:scale(1)}
 }
@@ -39,7 +66,7 @@
 #index summary span{font-size:clamp(20px,5.4vw,32px)}
 #index .peek{display:none}
 #index .sub{padding:20px 5vw 36px;gap:26px}
-#index details[open] summary{background:#937932;color:white}
+#index details[open] summary{background:var(--accent);color:var(--on-accent)}
 }
 @keyframes glyphLift{40%{translate:0 -.14em;rotate:-3deg}75%{translate:0 .02em}}
 @keyframes textLift{45%{translate:0 -.1em;opacity:.72}}
@@ -155,7 +182,13 @@ function add(p){
  let group=Array.from(target.children).find(n=>n.querySelector('h3')?.textContent===label)
  if(!group){group=el('div');group.append(el('h3',label));target.prepend(group)}
  const a=el('a'),img=el('img')
- a.href=key;a.className='item';img.loading='lazy';img.alt=''
+ a.href=key;a.className='item';
+ if(p.id!=='259961663'){
+  const hue=Number(p.id)%360
+  a.style.setProperty('--accent','hsl('+hue+' 60% 26%)')
+  a.style.setProperty('--on-accent','#fff')
+ }
+ img.loading='lazy';img.alt=''
  img.onerror=()=>{img.onerror=null;img.src='icon.svg'}
  img.src=mediaType(p.cover)==='img'?p.cover:'icon.svg'
  a.append(img,el('span',p.title),el('b','↗'));group.querySelector('h3').after(a)
