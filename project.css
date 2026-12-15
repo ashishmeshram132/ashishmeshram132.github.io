@@ -9,7 +9,7 @@ header h1,.film h1,.choices strong,.switchbar strong{font-family:"Times New Roma
 .disciplines{display:flex;gap:10px 24px;flex-wrap:wrap;margin:20px 0 30px;font-size:.95rem}.disciplines a:hover{text-decoration:underline}.video{scroll-margin-top:80px}
 body#page header{height:calc(100svh - 64px);min-height:390px;justify-content:center;text-align:center;padding:4vw;color:white;background:none}
 body#page header img{width:100%;height:100%;inset:0;object-fit:cover;object-position:center;opacity:1}
-body#page.n header img{width:165%;object-position:left 22%}body#page.v header img{object-position:center 26%}
+
 body#page.a header img{object-position:center 33%}body#page.z header img{scale:1.35}
 body#page header:before{background:#0005}
 body#page header div{max-width:100%;position:relative}
@@ -20,5 +20,9 @@ body#page header a{display:block;text-align:right;text-transform:uppercase;font:
 .brief h2{font:italic 400 clamp(46px,6vw,125px)/1 'Times New Roman',serif;letter-spacing:-.055em;margin:0 0 25px}
 .brief span{display:block;font-size:14px;text-transform:uppercase;line-height:2}
 .brief p{font:500 clamp(17px,1.5vw,29px)/1.48 Manrope,sans-serif;max-width:35em;letter-spacing:-.025em;margin:0 0 1em}
-@media(max-width:760px){.brief{grid-template-columns:1fr;padding:17vw 7vw;gap:35px}body#page.n header img{object-position:28% center}body#page header h1{font-size:13vw}}
-@media(max-aspect-ratio:1/1){body#page.n header img{width:100%;object-position:43% center}}
+@media(max-width:760px){.brief{grid-template-columns:1fr;padding:17vw 7vw;gap:35px}body#page header h1{font-size:13vw}}
+
+
+body#page.n header img{object-position:53% 10%}
+body#page.v header img{object-position:62% 12%}
+body#page.k header img{object-position:39% 18%}

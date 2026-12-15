@@ -99,8 +99,8 @@ main #work{padding:0}
 .scene>img,.scene:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .scene>img{transform:translateY(var(--pan,0px)) scale(1.22);transition:scale 1.3s}
 .scene:after{content:'';z-index:-1;background:linear-gradient(#0004,#0003 21%,#0005 52%,#0002 78%,#0006)}
-.scene.narangi img{width:162%;object-position:left 23%;transform-origin:10% center}
-.scene.vayro img{object-position:50% 26%}.scene.arath img{object-position:center 32%}.scene.study img{object-position:center 33%}
+
+.scene.arath img{object-position:center 32%}.scene.study img{object-position:center 33%}
 .scene.techozila img{scale:1.23}
 .lock{position:absolute;inset:0;display:grid;place-items:center;transform:translateY(var(--pin,0px))}
 .type{position:relative;max-width:94%;text-shadow:0 3px 24px #0003}
@@ -121,14 +121,14 @@ main #about{display:block;padding:16vw 7vw}main #about h2{font-size:17vw}#about>
 #about>div:nth-child(2){padding-top:45px}#index{padding:22vw 6vw}
 #work .type h2{font-size:15vw}.type span{bottom:-1.8em}.type small{top:-1.6em}
 #work .arath h2,#work .study h2,#work .narangi h2,#work .tick h2{font-size:12.8vw}
-.tags{gap:6px 12px;flex-wrap:wrap;padding:0 12px}.scene.narangi img{object-position:27% center}.scene.kratos img{object-position:42% center}
+.tags{gap:6px 12px;flex-wrap:wrap;padding:0 12px}
 }
 @media(prefers-reduced-motion:reduce){.scene>img{transform:scale(1.05)}}
 body>nav{mix-blend-mode:normal;color:#1c1723;transition:color .2s,text-shadow .2s;padding-bottom:32px}
 body>nav.on-art{color:white;text-shadow:0 1px 5px #0009;background:linear-gradient(#0f071c55,transparent)}
 .tags{opacity:var(--legends,1)}
-.scene.narangi img{width:100%;transform:translateY(var(--pan,0px)) scale(1.75);transform-origin:5% 23%}
-@media(max-aspect-ratio:1/1){.scene.narangi img{object-position:43% 50%;transform:translateY(var(--pan,0px)) scale(1.16);transform-origin:50% 25%}}
+
+
 @media(max-width:760px){body>nav{padding-bottom:22px}}
 #home{background:#9d0503;color:#fff;isolation:isolate;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none}
 #home:active{cursor:grabbing}
@@ -196,3 +196,9 @@ body>nav.on-art{color:white;text-shadow:0 1px 5px #0009;background:linear-gradie
 #index .item span{line-height:1.12;overflow-wrap:anywhere}
 
 body>nav:not(.on-art){background:#fff;padding-bottom:18px}
+
+.scene:is(.kratos,.narangi,.vayro)>img{transform:translateY(calc(var(--pan,0px) * .3)) scale(1.065)}
+.scene.kratos>img{object-position:39% 18%}
+.scene.vayro>img{object-position:62% 12%}
+.scene.narangi>img{object-position:53% 10%}
+@media(prefers-reduced-motion:reduce){.scene:is(.kratos,.narangi,.vayro)>img{transform:none;scale:1}}
