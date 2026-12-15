@@ -33,7 +33,7 @@
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],dialog=$('dialog'),media=$('#media')
 function view(label,content){$('#caption').textContent=label;media.replaceChildren(content);dialog.showModal();dialog.scrollTo(0,0)}
-$('#open').onclick=()=>{const f=document.createElement('iframe');f.src='https://embed.figma.com/design/ySZRQN4QzuKUrsVkZszdg8/TICK-%E2%80%94-Brand---Product-Design-Case-Study?node-id=2-2&embed-host=share';f.allowFullscreen=true;f.title='TICK — Brand & Product Design Case Study';view('TICK · Figma',f)}
+$('#open').onclick=()=>{const f=document.createElement('iframe');f.width='800';f.height='450';f.style.border='1px solid rgba(0, 0, 0, 0.1)';f.src='https://embed.figma.com/proto/ySZRQN4QzuKUrsVkZszdg8/TICK-%E2%80%94-Brand---Product-Design-Case-Study?node-id=2-36&scaling=min-zoom&content-scaling=fixed&page-id=2%3A2&starting-point-node-id=2%3A36&embed-host=share';f.allowFullscreen=true;f.title='TICK — Brand & Product Design Case Study';view('TICK · Figma',f)}
 $('#close').onclick=()=>dialog.close();dialog.onclose=()=>media.replaceChildren()
 for(const block of all('[data-art]'))for(const item of block.dataset.art.split(';')){
 const [name,alt]=item.split('|'),button=document.createElement('button'),image=new Image()
