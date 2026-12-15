@@ -14,4 +14,70 @@
 <dialog id="redline" aria-label="Redline"><button class="close">Close ×</button><img src="signal.webp" alt="A racer wearing a scarlet jacket and reflective visor"><article><small>AI-assisted portfolio artwork</small><h2>Redline</h2><p>A racing portrait built around a single colour. The silver visor catches the landscape while the jacket blends into the backdrop, leaving space for the title.</p><h3>Image prompt excerpt</h3><blockquote>Oversized polished mirror silver wraparound aerodynamic racing visor sunglasses with fiery red reflections, wearing an immaculate oversized bright vermilion technical racing jacket with very high collar, silver zipper, detailed seams, thin ivory piping, luxurious crinkled nylon.</blockquote></article></dialog><dialog id="study"><button class="close">Close ×</button><img loading="lazy" src="muse.webp" alt="Mirrored chrome portrait in lilac organza"><article><small>AI-assisted portfolio artwork</small><h2>Alpine light</h2><p>Two images share a palette of lavender, silver and peach. The portrait reflects the mountains in its surface. The showreel brings that idea into motion with a rotating 3D sculpture above a lake.</p><h3>Portrait prompt excerpt</h3><blockquote>Wearing a couture oversized translucent lilac organza ruff collar rippling like a large exotic flower made of many layers of delicate fabric. Soft lilac periwinkle sky, distant mountains at the very bottom.</blockquote></article><img loading="lazy" src="sky.webp" alt="An astronaut in an orange suit floats above the clouds."><article><small>Image prompt design · AI-assisted portfolio study</small><h2>Zero gravity</h2><p>The homepage needed space for a name on the left. Placing the astronaut to the right keeps the silhouette clear, while the orange suit stands out against the blue sky.</p><h3>Image prompt excerpt</h3><blockquote>Completely open deep saturated cobalt blue empty negative space on left 52% for typography added later. Dominant subject centered at 72% across and 49% down: a beautifully designed solitary weightless floating astronaut in a bulky fashion orange tangerine technical space suit, detailed fabric seams, offwhite utility straps, black rubber gloves, chunky white boots, backpack, gorgeous huge highly reflective polished black mirrored round visor with bright reflected cloudscape, ivory helmet.</blockquote></article></dialog>
 <dialog id="reel" aria-label="Portfolio showreel"><button class="close">Close ×</button><video controls playsinline preload="none" poster="lake.webp" src="showreel.mp4" aria-label="Ashish Meshram, selected design work"></video></dialog>
 </main>
-<footer id="contact"><h2>Let’s talk<span>.</span></h2><div><a href="mailto:ashishmeshram132@gmail.com">ashishmeshram132@gmail.com</a><button id="copy">Copy email</button></div><div class="profiles"><a href="https://www.linkedin.com/in/ashish-meshram-467173177" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://www.behance.net/ashishmeshram" target="_blank" rel="noopener noreferrer">Behance <span aria-hidden="true">↗</span></a><a href="https://ghasto37.artstation.com/" target="_blank" rel="noopener noreferrer">ArtStation <span aria-hidden="true">↗</span></a></div><div class="end"><span>© Ashish Meshram</span><a href="#home">Back to top</a></div></footer><script src="home.js"></script></body></html>
+<footer id="contact"><h2>Let’s talk<span>.</span></h2><div><a href="mailto:ashishmeshram132@gmail.com">ashishmeshram132@gmail.com</a><button id="copy">Copy email</button></div><div class="profiles"><a href="https://www.linkedin.com/in/ashish-meshram-467173177" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://www.behance.net/ashishmeshram" target="_blank" rel="noopener noreferrer">Behance <span aria-hidden="true">↗</span></a><a href="https://ghasto37.artstation.com/" target="_blank" rel="noopener noreferrer">ArtStation <span aria-hidden="true">↗</span></a></div><div class="end"><span>© Ashish Meshram</span><a href="#home">Back to top</a></div></footer><script src="home.js"></script><style>
+#projectViewer{margin:auto;width:100vw;max-width:100%;height:100dvh;max-height:100dvh;padding:0;border:0;background:#131215;color:white;overflow:auto}
+#projectViewer>div{position:sticky;top:0;background:#131215;display:flex;align-items:center;justify-content:space-between;padding:16px 5vw;gap:20px;z-index:1}
+#projectViewer h2{font:italic clamp(20px,3vw,42px)/1.1 var(--serif);overflow-wrap:anywhere}
+#projectViewer button{padding:10px;white-space:nowrap}
+#projectViewer article>*{display:block;width:100%;margin:auto;border:0}
+#projectViewer iframe{height:calc(100dvh - 90px)}
+#projectViewer img{max-width:1600px}
+#index .item span{overflow-wrap:anywhere}
+</style><dialog id="projectViewer" aria-labelledby="importTitle"><div><h2 id="importTitle"></h2><button type="button">Close ×</button></div><article></article></dialog>
+<script>(()=>{
+const el=(tag,text='')=>{const n=document.createElement(tag);n.textContent=text;return n}
+const dialog=document.querySelector('#projectViewer'),body=dialog.querySelector('article')
+const allowed=['characters','social','digital','motion','ai']
+const projects=new Map()
+function mediaType(src){
+ try{
+ const u=new URL(src)
+ if(u.protocol!=='https:'||u.username||u.password)return ''
+ if(/^mir-s3-cdn(?:-cf)?\.behance\.net$/.test(u.hostname))return 'img'
+ if(['embed.figma.com','www-ccv.adobe.io','player.vimeo.com','www.youtube-nocookie.com','www.youtube.com'].includes(u.hostname))return 'iframe'
+ }catch{}
+ return ''
+}
+function add(p){
+ if(!/^\d{5,13}$/.test(p.id)||!allowed.includes(p.category)||!p.title||/lucifer|nammaschool|heavensgate|facesofthenativity/.test(p.title.toLowerCase().replace(/[^a-z]/g,'')))return
+ const key='#project-'+p.id
+ if(projects.has(key))return
+ projects.set(key,p)
+ const target=document.querySelector('#index #'+p.category+' .sub')
+ const label=p.subcategory||'Recent work'
+ let group=Array.from(target.children).find(n=>n.querySelector('h3')?.textContent===label)
+ if(!group){group=el('div');group.append(el('h3',label));target.prepend(group)}
+ const a=el('a'),img=el('img')
+ a.href=key;a.className='item';img.loading='lazy';img.alt=''
+ img.onerror=()=>{img.onerror=null;img.src='icon.svg'}
+ img.src=mediaType(p.cover)==='img'?p.cover:'icon.svg'
+ a.append(img,el('span',p.title),el('b','↗'));group.querySelector('h3').after(a)
+}
+function view(){
+ const p=projects.get(location.hash)
+ if(!p){if(dialog.open)dialog.close();return}
+ document.getElementById(p.category).open=true
+ dialog.dataset.group=p.category
+ dialog.querySelector('h2').textContent=p.title
+ body.replaceChildren()
+ const sources=(p.media||[]).filter(mediaType)
+ if(!sources.length)sources.push('https://www.behance.net/embed/project/'+p.id+'?ilo0=1')
+ for(const src of sources){
+ const node=el(mediaType(src)||'iframe')
+ node.loading='lazy';node.title=p.title;node.alt=p.title
+ if(node.tagName==='IFRAME'){node.allowFullscreen=true;node.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation');node.allow='fullscreen; autoplay; encrypted-media'}
+ node.src=src;body.append(node)
+ }
+ if(!dialog.open)dialog.showModal()
+ dialog.scrollTop=0
+}
+dialog.querySelector('button').onclick=()=>dialog.close()
+dialog.onclose=()=>{body.replaceChildren();if(projects.has(location.hash))history.replaceState(null,'','#'+dialog.dataset.group)}
+addEventListener('hashchange',view)
+fetch('behance.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{
+ const skip=new Set(data.existing)
+ for(const p of data.projects.slice().reverse())if(!skip.has(p.id))add(p)
+ view()
+}).catch(e=>console.warn('Portfolio updates unavailable',e))
+})()</script>
+</body></html>
